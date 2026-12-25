@@ -80,6 +80,8 @@ class Mesin:
                 if 'TIDAK_ADA' in msg or not msg:
                     return NO,0,'','Bukti kurang'
                 return msg,p,context,'Gemini'
-            except Exception:
-                mode+=' · Gemini tidak tersedia'
+            except Exception as e:
+    print("Gemini error:", type(e).__name__)
+    print("HTTP status:", getattr(e, "code", "-"))
+    mode+=' · Gemini tidak tersedia'
         return a or context,p,context,mode
