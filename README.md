@@ -14,7 +14,7 @@ UIN Alauddin Makassar — Edisi Desember 2023.
 | Nama | NIM |
 |---|---|
 | Dirgahayu | 60900124029 |
-| Maiziadah Naura A. | Lengkapi NIM |
+| Maiziadah Naura A. | 60900124039 |
 
 ## Deskripsi Proyek
 
