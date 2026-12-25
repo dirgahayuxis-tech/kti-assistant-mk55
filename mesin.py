@@ -76,12 +76,12 @@ class Mesin:
         mode='Ringkasan lokal' if a else 'Petikan pedoman'
         if online:
             try:
-                msg=generate(q,context)
+                msg = generate(q, context)
                 if 'TIDAK_ADA' in msg or not msg:
-                    return NO,0,'','Bukti kurang'
-                return msg,p,context,'Gemini'
+                    return NO, 0, '', 'Bukti kurang'
+                return msg, p, context, 'Gemini'
             except Exception as e:
-    print("Gemini error:", type(e).__name__)
-    print("HTTP status:", getattr(e, "code", "-"))
-    mode+=' · Gemini tidak tersedia'
-        return a or context,p,context,mode
+                print("Gemini error:", type(e).__name__)
+                print("HTTP status:", getattr(e, "code", "-"))
+                mode += ' · Gemini tidak tersedia'
+        return a or context, p, context, mode
