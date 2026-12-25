@@ -1,0 +1,21 @@
+16|tebal minimal minimum panjang halaman skripsi sarjana definisi pengertian|Skripsi ditulis berdasarkan penelitian lapangan atau kepustakaan dan dipertahankan dalam munaqasyah. Panjang minimalnya 60 halaman untuk bahasa Indonesia atau 40 halaman untuk bahasa Arab atau Inggris.
+16|tebal minimal minimum halaman tesis disertasi doktor magister|Tesis minimal 100 halaman. Disertasi minimal 200 halaman termasuk daftar pustaka.
+21|latar belakang masalah|Paparkan data dan fakta yang melandasi masalah, lalu kaitkan dengan tinjauan historis, teoretis dan faktual.
+22|rumusan masalah submasalah merumuskan|Rumuskan satu pokok masalah secara konkret dalam bentuk kalimat tanya. Uraikan secara logis menjadi beberapa submasalah.
+38|abstrak panjang isi komponen halaman spasi|Abstrak sebaiknya satu halaman, maksimal dua halaman, dengan spasi 14–16 pt. Ringkas tujuan, metodologi, hasil dan implikasi penelitian.
+39|bab i pendahuluan sistematika struktur komponen isi|Pendahuluan mencakup latar belakang, rumusan masalah, hipotesis bila diperlukan, batasan atau fokus sesuai jenis penelitian, metodologi, kajian pustaka, tinjauan teoretis serta tujuan dan kegunaan. Kerangka teoretis pada daftar ini khusus tesis dan disertasi.
+41|penutup kesimpulan simpulan saran rekomendasi bab v|Jawab submasalah atau hipotesis secara ringkas dan tegas dalam kesimpulan. Sertakan implikasi atau rekomendasi yang realistis berdasarkan hasil penelitian.
+42|daftar pustaka sumber referensi rujukan bibliografi|Masukkan hanya sumber yang benar-benar digunakan sebagai bacaan dan kutipan langsung atau tidak langsung dalam tulisan.
+42|lampiran urutan susunan|Urutkan lampiran sesuai urutan pembahasan yang terkait dalam naskah. Contohnya peta, surat izin penelitian, angket atau pedoman wawancara.
+45|margin marjin batas tepi kiri kanan atas bawah latin arab|Untuk teks Latin, margin kiri dan atas 4 cm, kanan dan bawah 3 cm. Untuk teks Arab, kanan dan atas 4 cm, kiri dan bawah 3 cm.
+45|indentasi alinea paragraf menjorok baris pertama|Mulai baris pertama alinea dengan pengaturan First Line 1,25 cm.
+46|spasi antarbaris jarak baris teks utama isi naskah|Atur jarak baris teks utama di Word ke Exactly 24 pt. Kutipan langsung lebih dari tiga baris menggunakan Exactly 12 pt dan dipisahkan dari teks.
+47|catatan kaki footnote ukuran font spasi|Jika catatan kaki terdiri atas dua baris atau lebih, gunakan Exactly 12 pt dan font 10 pt. Atur Spacing Before 6 pt untuk setiap catatan kaki.
+48|kutipan langsung panjang pendek tiga baris mengutip|Hingga tiga baris, satukan kutipan dengan teks dan gunakan tanda kutip. Lebih dari tiga baris, pisahkan tanpa tanda kutip, masuk 1 cm dari margin kiri, gunakan Exactly 12 pt serta jarak sebelum dan sesudah masing-masing 6 pt.
+59|kertas ukuran berat gram hvs a4|Gunakan HVS putih bersih 70 gram ukuran A4 (21 × 29,7 cm). Pedoman juga mengizinkan A4s yang lebih panjang 0,56 cm. Gunakan satu jenis secara konsisten.
+59|font huruf jenis ukuran teks utama cambria|Untuk teks utama di Microsoft Word, gunakan Cambria 12 pt secara konsisten. Bagian khusus seperti catatan kaki memiliki aturan tersendiri.
+60|warna tinta tulisan|Tulisan harus berwarna hitam merata. Periksa kualitas tinta atau toner sebelum mencetak.
+60|judul subbab kapital miring tebal|Judul bab menggunakan huruf kapital dan cetak tebal. Judul subbab memakai Title Case, miring dan tebal. Judul anak subbab tebal tanpa cetak miring.
+62|penomoran nomor halaman romawi awal letak posisi|Untuk naskah Latin, bagian awal memakai angka Romawi kecil di tengah bawah. Bagian tubuh dan akhir memakai angka di kanan atas, kecuali halaman judul bab yang nomornya di tengah bawah.
+67|jumlah pembimbing skripsi dosen|Penelitian dan penulisan skripsi dibimbing oleh dua orang pembimbing.
+69|tahapan ujian skripsi munaqasyah sidang|Urutannya ialah Ujian Kualifikasi Proposal Skripsi, Ujian Kualifikasi Hasil Skripsi, lalu Ujian Skripsi (Munaqasyah).
