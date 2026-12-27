@@ -297,16 +297,14 @@ class Mesin:
                 s
             ).strip()
 
-        unknown = {
+        # Periksa apakah pertanyaan memiliki istilah
+        # yang relevan dengan basis pengetahuan KTI.
+        known_words = [
             w for w in s.split()
-            if len(w) > 3
-            and w not in self.vec.vocabulary_
-        }
+            if w in self.vec.vocabulary_
+        ]
 
-        if len(unknown) >= 2 or any(
-            w.lower() in unknown and w.istitle()
-            for w in re.findall(r"\w+", q)[1:]
-        ):
+        if not known_words:
             return NO, 0, '', 'Istilah tidak didukung'
 
         v = self.vec.transform([s])
