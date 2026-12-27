@@ -57,7 +57,7 @@ for question,msg,p,source,mode in history:
         st.text(question)
     with st.chat_message('assistant'):
         st.caption(mode)
-        st.text(msg)
+        st.markdown(msg)
         if p:
             with st.expander(f'Lihat sumber  ·  Halaman cetak {p-11}  /  PDF {p}'):
                 st.text(source)
