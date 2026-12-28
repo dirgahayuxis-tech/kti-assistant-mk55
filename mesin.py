@@ -8,10 +8,7 @@ import urllib.error
 import uuid
 
 import pymupdf
-import chromadb
 
-from chromadb.config import Settings
-from langchain_text_splitters import RecursiveCharacterTextSplitter
 from sklearn.feature_extraction.text import TfidfVectorizer
 from dotenv import load_dotenv
 
@@ -177,12 +174,6 @@ class Mesin:
                 'data/pedoman.pdf agar nomor halaman sesuai.'
             )
 
-        splitter = RecursiveCharacterTextSplitter(
-            chunk_size=850,
-            chunk_overlap=140,
-            separators=['. ', ' ', '']
-        )
-
         self.pages = {}
         self.rows = []
 
@@ -202,7 +193,7 @@ class Mesin:
 
                 self.rows.extend(
                     (p, c, '')
-                    for c in splitter.split_text(t)
+                    for c in (t[i:i+850] for i in range(0, len(t), 710))
                 )
 
         for line in (
@@ -226,20 +217,7 @@ class Mesin:
             for p, t, a in self.rows
         )
 
-        self.client = chromadb.EphemeralClient(
-            Settings(anonymized_telemetry=False)
-        )
-
-        self.db = self.client.create_collection(
-            'kti' + uuid.uuid4().hex,
-            metadata={'hnsw:space': 'cosine'},
-            embedding_function=None
-        )
-
-        self.db.add(
-            ids=list(map(str, range(len(self.rows)))),
-            embeddings=mat.toarray().astype('float32')
-        )
+        self.mat = mat
 
     def ask(self, q, online=False, top_k=3, previous=""):
 
@@ -300,19 +278,11 @@ class Mesin:
         if not v.nnz:
             return NO, 0, '', 'Ditolak', []
 
-        res = self.db.query(
-            query_embeddings=v.toarray().astype('float32'),
-            n_results=min(20, len(self.rows)),
-            include=['distances']
-        )
-
+        scores = (self.mat @ v.T).toarray().ravel()
+        indices = scores.argsort()[::-1][:20]
         choices = []
-
-        for i, d in zip(
-            res['ids'][0],
-            res['distances'][0]
-        ):
-
+        for i in indices:
+            d = 1 - float(scores[i])
             p, t, a = self.rows[int(i)]
             score = 1 - d
 
