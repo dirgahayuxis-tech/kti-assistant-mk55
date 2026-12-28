@@ -1,4 +1,7 @@
+import hashlib
 import os
+import traceback
+from pathlib import Path
 import time
 import streamlit as st
 from mesin import Mesin, PDF
@@ -10,20 +13,35 @@ st.markdown('''<style>
 .stButton button {border-radius: 12px}
 </style>''', unsafe_allow_html=True)
 
-@st.cache_resource
-def build():
+def log_error(stage, exc):
+    # Record stack locations only. Never log questions, credentials or API payloads.
+    frames = traceback.extract_tb(exc.__traceback__)
+    locations = ' > '.join(f'{Path(f.filename).name}:{f.lineno} {f.name}' for f in frames)
+    print(f'{stage}: {type(exc).__name__} {locations}', flush=True)
+
+
+@st.cache_resource(max_entries=2)
+def build(engine_version):
+    # The version is part of Streamlit's cache key even when this factory is unchanged.
     return Mesin()
 
+
 try:
-    m = build()
-except Exception:
+    root = Path(__file__).resolve().parent
+    version = hashlib.sha256((root / 'mesin.py').read_bytes()).hexdigest()
+    m = build(version)
+    if not isinstance(m, Mesin) or not callable(getattr(m, 'ask_full', None)) or not hasattr(m, 'mat'):
+        build.clear(version)
+        m = build(version)
+except Exception as exc:
+    log_error('Init', exc)
     st.error('Basis pengetahuan gagal dimuat. Periksa log aplikasi.')
     st.stop()
 
 history = st.session_state.setdefault('history_v3', [])
 with st.sidebar:
     st.header('📗 KTI Assistant')
-    st.caption('UIN Alauddin Makassar · MK55 · V3.0')
+    st.caption('UIN Alauddin Makassar · MK55 · V3.1.1')
     if st.button('＋ Percakapan baru', type='primary', use_container_width=True):
         history.clear()
         st.rerun()
@@ -60,8 +78,8 @@ if q:
         try:
             msg, p, source, mode, sources = m.ask_full(q, online, top_k, previous)
         except Exception as exc:
-            print(f"Processing error: {type(exc).__name__}", flush=True)
-            msg, mode, sources = 'Pemrosesan gagal. Silakan coba kembali.', 'Error', []
+            log_error('Processing', exc)
+            msg, mode, sources = 'Silakan coba lagi. Jika masih gagal, sertakan kode ' + type(exc).__name__ + ' saat melapor.', 'Error', []
     history.append(dict(question=q, msg=msg, mode=mode, sources=sources, elapsed=time.perf_counter()-start))
     del history[:-20]
     st.rerun()
